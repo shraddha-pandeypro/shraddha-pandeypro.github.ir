@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalyst Tech Solutions | IT Services Mumbai</title>
+  <meta name="description" content="Catalyst Tech Solutions — Mumbai's trusted partner for web development, digital marketing, SEO, hosting, business email, and IT support. Powering businesses with purpose-built technology." />
+  <meta name="keywords" content="IT services Mumbai, web development, SEO, digital marketing, domain hosting, business email, technical support, HR consulting" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ============================================================
+       DESIGN SYSTEM & VARIABLES
+    ============================================================ */
+    :root {
+      --ink:        #050d1a;
+      --ink-2:      #0d1f3c;
+      --azure:      #0a5cf5;
+      --azure-lt:   #2d7fff;
+      --azure-glow: rgba(10,92,245,0.18);
+      --cyan:       #00c8f0;
+      --white:      #ffffff;
+      --off-white:  #f4f7fd;
+      --muted:      #8494b0;
+      --border:     rgba(255,255,255,0.08);
+      --border-lt:  rgba(10,92,245,0.15);
+      --card-bg:    rgba(255,255,255,0.04);
+      --card-bg-lt: #ffffff;
+      --glass:      rgba(5,13,26,0.7);
+      --shadow:     0 24px 64px rgba(10,92,245,0.12);
+      --radius:     16px;
+      --radius-sm:  10px;
+      --font-head:  'Syne', sans-serif;
+      --font-body:  'DM Sans', sans-serif;
+      --nav-h:      72px;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      background: var(--ink);
+      color: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+    section { position: relative; }
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ============================================================
+       UTILITY
+    ============================================================ */
+    .tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-body); font-size: 0.72rem;
+      font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--cyan); background: rgba(0,200,240,0.08);
+      border: 1px solid rgba(0,200,240,0.2);
+      padding: 6px 14px; border-radius: 100px;
+    }
+    .tag::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--cyan); display:block; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--font-body); font-weight: 500; font-size: 0.95rem;
+      padding: 14px 28px; border-radius: 100px;
+      cursor: pointer; transition: all 0.25s ease; border: none;
+      letter-spacing: 0.01em;
+    }
+    .btn-primary {
+      background: var(--azure); color: var(--white);
+      box-shadow: 0 8px 32px rgba(10,92,245,0.35);
+    }
+    .btn-primary:hover { background: var(--azure-lt); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(10,92,245,0.5); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.25);
+    }
+    .btn-outline:hover { border-color: var(--azure); color: var(--azure); transform: translateY(-2px); }
+    .btn-light {
+      background: var(--white); color: var(--ink);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    }
+    .btn-light:hover { background: var(--off-white); transform: translateY(-2px); }
+
+    .section-head { text-align: center; margin-bottom: 64px; }
+    .section-head .tag { margin-bottom: 20px; }
+    .section-head h2 {
+      font-family: var(--font-head); font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700; line-height: 1.15; margin-bottom: 16px;
+    }
+    .section-head p { color: var(--muted); font-size: 1.05rem; max-width: 560px; margin: 0 auto; }
+
+    /* gradient text */
+    .grad { background: linear-gradient(135deg, var(--azure-lt), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    /* ============================================================
+       BACKGROUND EFFECTS
+    ============================================================ */
+    .bg-grid {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(10,92,245,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(10,92,245,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .glow-ball {
+      position: absolute; border-radius: 50%; pointer-events: none; filter: blur(100px);
+    }
+    .glow-1 { width: 500px; height: 500px; background: rgba(10,92,245,0.15); top: -120px; right: -100px; }
+    .glow-2 { width: 400px; height: 400px; background: rgba(0,200,240,0.08); bottom: -80px; left: -80px; }
+
+    /* ============================================================
+       NAV
+    ============================================================ */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: var(--nav-h);
+      display: flex; align-items: center;
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+    #navbar.scrolled {
+      background: rgba(5,13,26,0.92);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    #navbar .container {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px;
+      font-family: var(--font-head); font-weight: 800; font-size: 1.25rem;
+    }
+    .logo-icon {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--azure), var(--cyan));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: white;
+    }
+    .logo-text span { color: var(--cyan); }
+
+    .nav-links { display: flex; align-items: center; gap: 8px; }
+    .nav-links a {
+      padding: 8px 14px; border-radius: 8px;
+      font-size: 0.9rem; font-weight: 500; color: rgba(255,255,255,0.75);
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--white); background: rgba(255,255,255,0.07); }
+
+    .nav-cta { margin-left: 8px; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: white; border-radius: 2px; transition: 0.3s; }
+    .mobile-menu {
+      display: none; position: fixed; inset: 0; top: var(--nav-h);
+      background: rgba(5,13,26,0.97); backdrop-filter: blur(20px);
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px; z-index: 999;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-head); font-size: 1.4rem; font-weight: 700;
+      padding: 12px 24px; color: rgba(255,255,255,0.8);
+    }
+    .mobile-menu a:hover { color: var(--cyan); }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #home {
+      min-height: 100vh; display: flex; align-items: center;
+      padding: calc(var(--nav-h) + 80px) 0 80px;
+      overflow: hidden;
+    }
+    .hero-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+    }
+    .hero-badge { margin-bottom: 24px; }
+    .hero-title {
+      font-family: var(--font-head); font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+      font-weight: 800; line-height: 1.08; margin-bottom: 24px;
+    }
+    .hero-sub {
+      font-size: 1.1rem; color: var(--muted); max-width: 460px;
+      line-height: 1.75; margin-bottom: 40px;
+    }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-stats {
+      display: flex; gap: 32px; margin-top: 56px; padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+    .stat-item .stat-num {
+      font-family: var(--font-head); font-size: 2rem; font-weight: 800;
+      color: var(--white);
+    }
+    .stat-item .stat-num span { color: var(--azure-lt); }
+    .stat-item .stat-lbl { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+    /* Hero visual */
+    .hero-visual { position: relative; }
+    .hero-card-wrap {
+      position: relative; perspective: 1000px;
+    }
+    .hero-card-main {
+      background: linear-gradient(135deg, rgba(10,92,245,0.2), rgba(0,200,240,0.1));
+      border: 1px solid rgba(10,92,245,0.3);
+      border-radius: 24px; padding: 32px;
+      backdrop-filter: blur(20px);
+      animation: float 6s ease-in-out infinite;
+    }
+    .hero-card-main h3 {
+      font-family: var(--font-head); font-size: 1.1rem; margin-bottom: 20px; color: var(--cyan);
+    }
+    .service-pill {
+      display: flex; align-items: center; gap: 12px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 16px; margin-bottom: 10px;
+      font-size: 0.88rem; font-weight: 500;
+      transition: background 0.2s;
+    }
+    .service-pill:hover { background: rgba(10,92,245,0.15); }
+    .service-pill .pill-icon {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--azure), var(--cyan));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.82rem; flex-shrink: 0;
+    }
+    .hero-card-float {
+      position: absolute; background: rgba(5,13,26,0.85);
+      border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px 20px; backdrop-filter: blur(20px);
+      display: flex; align-items: center; gap: 12px;
+      font-size: 0.85rem; font-weight: 500;
+    }
+    .hero-card-float .fc-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--azure), var(--cyan));
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .fc-1 { top: -30px; right: -20px; animation: float 5s ease-in-out 0.5s infinite; }
+    .fc-2 { bottom: -20px; left: -20px; animation: float 5.5s ease-in-out 1s infinite; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    /* ============================================================
+       MARQUEE / TRUST BAR
+    ============================================================ */
+    .trust-bar {
+      padding: 20px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      background: rgba(255,255,255,0.02);
+    }
+    .trust-track {
+      display: flex; gap: 48px; align-items: center;
+      animation: marquee 28s linear infinite;
+      white-space: nowrap;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.85rem; font-weight: 500; color: var(--muted);
+      flex-shrink: 0;
+    }
+    .trust-item i { color: var(--azure-lt); }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ============================================================
+       SERVICES
+    ============================================================ */
+    #services { padding: 110px 0; }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .service-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 32px;
+      transition: all 0.3s ease; position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(10,92,245,0.06), transparent);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .service-card:hover { border-color: rgba(10,92,245,0.4); transform: translateY(-6px); box-shadow: var(--shadow); }
+    .service-card:hover::before { opacity: 1; }
+    .sc-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--azure), var(--cyan));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(10,92,245,0.3);
+    }
+    .service-card h3 {
+      font-family: var(--font-head); font-size: 1.15rem;
+      font-weight: 700; margin-bottom: 10px;
+    }
+    .service-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin-bottom: 20px; }
+    .sc-features { display: flex; flex-direction: column; gap: 6px; }
+    .sc-feature {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.82rem; color: rgba(255,255,255,0.65);
+    }
+    .sc-feature i { color: var(--cyan); font-size: 0.7rem; }
+    .sc-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.85rem; font-weight: 600; color: var(--azure-lt);
+      margin-top: 20px; transition: gap 0.2s;
+    }
+    .service-card:hover .sc-link { gap: 10px; }
+
+    /* ============================================================
+       WHY CHOOSE US
+    ============================================================ */
+    #why { padding: 110px 0; background: rgba(255,255,255,0.015); }
+    .why-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .why-left h2 {
+      font-family: var(--font-head); font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 700; line-height: 1.15; margin-bottom: 20px;
+    }
+    .why-left p { color: var(--muted); font-size: 1rem; margin-bottom: 36px; line-height: 1.8; }
+    .why-points { display: flex; flex-direction: column; gap: 16px; }
+    .why-point {
+      display: flex; gap: 16px; align-items: flex-start;
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 20px;
+      transition: border-color 0.2s;
+    }
+    .why-point:hover { border-color: rgba(10,92,245,0.35); }
+    .wp-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(10,92,245,0.15); color: var(--cyan);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 0.9rem;
+    }
+    .wp-text h4 { font-family: var(--font-head); font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+    .wp-text p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+    /* Right side big stats panel */
+    .why-right { position: relative; }
+    .why-panel {
+      background: linear-gradient(135deg, rgba(10,92,245,0.18), rgba(0,200,240,0.08));
+      border: 1px solid rgba(10,92,245,0.25);
+      border-radius: 24px; padding: 40px;
+    }
+    .why-panel-title {
+      font-family: var(--font-head); font-size: 1rem; font-weight: 700;
+      color: var(--cyan); margin-bottom: 28px; text-transform: uppercase; letter-spacing: 0.08em;
+    }
+    .why-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .why-stat {
+      background: rgba(5,13,26,0.5); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 24px;
+      text-align: center;
+    }
+    .why-stat .num {
+      font-family: var(--font-head); font-size: 2.2rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--white), var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .why-stat .lbl { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+    .why-clients {
+      margin-top: 24px;
+      background: rgba(5,13,26,0.5); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 20px;
+    }
+    .why-clients p { font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; }
+    .client-logos { display: flex; gap: 8px; flex-wrap: wrap; }
+    .client-logo-chip {
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 14px;
+      font-size: 0.78rem; font-weight: 600; color: rgba(255,255,255,0.6);
+    }
+
+    /* ============================================================
+       ABOUT
+    ============================================================ */
+    #about { padding: 110px 0; }
+    .about-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center;
+    }
+    .about-img-wrap { position: relative; }
+    .about-visual {
+      background: linear-gradient(135deg, rgba(10,92,245,0.15), rgba(0,200,240,0.06));
+      border: 1px solid rgba(10,92,245,0.2);
+      border-radius: 24px; padding: 40px; min-height: 380px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .av-top { font-family: var(--font-head); font-size: 1.05rem; font-weight: 700; color: var(--cyan); }
+    .av-illustration {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      justify-content: center; align-items: center;
+      flex: 1; padding: 24px 0;
+    }
+    .av-block {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 18px;
+      font-size: 0.82rem; font-weight: 600; color: rgba(255,255,255,0.7);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .av-block i { color: var(--azure-lt); }
+    .av-badge {
+      position: absolute; bottom: -16px; right: -16px;
+      background: var(--azure); border-radius: 14px; padding: 16px 20px;
+      font-family: var(--font-head); font-size: 0.85rem; font-weight: 700;
+      text-align: center; box-shadow: 0 12px 32px rgba(10,92,245,0.4);
+    }
+    .av-badge strong { display: block; font-size: 1.6rem; }
+
+    .about-content .tag { margin-bottom: 20px; }
+    .about-content h2 {
+      font-family: var(--font-head); font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 700; line-height: 1.15; margin-bottom: 20px;
+    }
+    .about-content p { color: var(--muted); font-size: 0.97rem; line-height: 1.85; margin-bottom: 16px; }
+    .about-values {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px;
+    }
+    .about-val {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 18px;
+      display: flex; align-items: flex-start; gap: 12px;
+    }
+    .about-val i { color: var(--cyan); margin-top: 3px; }
+    .about-val h4 { font-family: var(--font-head); font-size: 0.88rem; font-weight: 700; }
+    .about-val p { font-size: 0.78rem; color: var(--muted); margin: 0; line-height: 1.5; }
+
+    /* ============================================================
+       PRICING
+    ============================================================ */
+    #pricing { padding: 110px 0; background: rgba(255,255,255,0.015); }
+    .pricing-tabs {
+      display: flex; gap: 8px; justify-content: center;
+      margin-bottom: 48px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 100px; padding: 6px;
+      width: fit-content; margin-left: auto; margin-right: auto;
+    }
+    .ptab {
+      padding: 10px 24px; border-radius: 100px; font-size: 0.88rem;
+      font-weight: 600; cursor: pointer; transition: all 0.25s;
+      color: var(--muted); background: transparent; border: none;
+    }
+    .ptab.active { background: var(--azure); color: white; }
+    .ptab:hover:not(.active) { color: white; }
+
+    .pricing-grid { display: none; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .pricing-grid.active { display: grid; }
+    .pricing-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 36px;
+      position: relative; transition: all 0.3s;
+    }
+    .pricing-card.featured {
+      background: linear-gradient(160deg, rgba(10,92,245,0.2), rgba(0,200,240,0.08));
+      border-color: rgba(10,92,245,0.5);
+      transform: scale(1.04);
+      box-shadow: var(--shadow);
+    }
+    .feat-badge {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--azure), var(--cyan));
+      color: white; font-size: 0.72rem; font-weight: 700;
+      padding: 4px 16px; border-radius: 100px; text-transform: uppercase; letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+    .plan-name {
+      font-family: var(--font-head); font-size: 1.05rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .plan-desc { font-size: 0.82rem; color: var(--muted); margin-bottom: 24px; }
+    .plan-price {
+      margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--border);
+    }
+    .plan-price .amount {
+      font-family: var(--font-head); font-size: 2.4rem; font-weight: 800;
+    }
+    .plan-price .amount sup { font-size: 1.2rem; vertical-align: super; margin-right: 2px; }
+    .plan-price .period { font-size: 0.85rem; color: var(--muted); display: block; margin-top: 4px; }
+    .plan-features { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+    .plan-feat {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.88rem; color: rgba(255,255,255,0.8);
+    }
+    .plan-feat i.fa-check { color: var(--cyan); }
+    .plan-feat i.fa-times { color: rgba(255,255,255,0.2); }
+
+    /* ============================================================
+       CONTACT
+    ============================================================ */
+    #contact { padding: 110px 0; }
+    .contact-inner {
+      display: grid; grid-template-columns: 1fr 1.6fr; gap: 56px; align-items: start;
+    }
+    .contact-info .tag { margin-bottom: 20px; }
+    .contact-info h2 {
+      font-family: var(--font-head); font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 700; margin-bottom: 16px; line-height: 1.2;
+    }
+    .contact-info p { color: var(--muted); font-size: 0.95rem; line-height: 1.8; margin-bottom: 36px; }
+    .contact-items { display: flex; flex-direction: column; gap: 16px; }
+    .contact-item {
+      display: flex; gap: 16px; align-items: flex-start;
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 20px;
+    }
+    .ci-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--azure), var(--cyan));
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .ci-text h4 { font-family: var(--font-head); font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
+    .ci-text a, .ci-text span { font-size: 0.9rem; color: var(--muted); }
+
+    /* Form */
+    .contact-form {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 20px; padding: 40px;
+    }
+    .contact-form h3 {
+      font-family: var(--font-head); font-size: 1.4rem; font-weight: 700; margin-bottom: 28px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 20px; display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 0.82rem; font-weight: 600; color: rgba(255,255,255,0.7); }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 13px 16px; font-family: var(--font-body); font-size: 0.9rem;
+      color: white; outline: none; transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--azure);
+      background: rgba(10,92,245,0.06);
+    }
+    .form-group select { appearance: none; cursor: pointer; }
+    .form-group select option { background: var(--ink-2); color: white; }
+    .form-group textarea { resize: none; min-height: 120px; }
+    .form-submit { width: 100%; justify-content: center; font-size: 1rem; padding: 16px; }
+    .form-msg {
+      display: none; padding: 14px; border-radius: var(--radius-sm);
+      font-size: 0.88rem; font-weight: 500; text-align: center; margin-top: 16px;
+    }
+    .form-msg.success { background: rgba(0,200,100,0.1); border: 1px solid rgba(0,200,100,0.3); color: #00c864; }
+
+    /* ============================================================
+       CTA BAND
+    ============================================================ */
+    .cta-band {
+      margin: 0 24px 80px;
+      background: linear-gradient(135deg, var(--azure), #0033aa, rgba(0,200,240,0.6));
+      border-radius: 28px; padding: 72px 48px;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-band::before {
+      content: ''; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .cta-band > * { position: relative; }
+    .cta-band h2 {
+      font-family: var(--font-head); font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; margin-bottom: 16px;
+    }
+    .cta-band p { font-size: 1.05rem; opacity: 0.85; max-width: 520px; margin: 0 auto 36px; }
+    .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--ink-2); border-top: 1px solid var(--border);
+      padding: 72px 0 0;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1.3fr;
+      gap: 48px; padding-bottom: 56px; border-bottom: 1px solid var(--border);
+    }
+    .footer-brand .nav-logo { margin-bottom: 16px; }
+    .footer-brand p { font-size: 0.88rem; color: var(--muted); line-height: 1.75; max-width: 280px; margin-bottom: 24px; }
+    .social-links { display: flex; gap: 10px; }
+    .social-link {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; color: var(--muted);
+      transition: all 0.2s;
+    }
+    .social-link:hover { background: var(--azure); color: white; border-color: var(--azure); }
+    .footer-col h4 {
+      font-family: var(--font-head); font-size: 0.9rem; font-weight: 700;
+      margin-bottom: 20px; color: white;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a {
+      font-size: 0.85rem; color: var(--muted); transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--azure-lt); }
+    .footer-newsletter p { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .newsletter-form { display: flex; gap: 8px; }
+    .newsletter-form input {
+      flex: 1; background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border); border-radius: 100px;
+      padding: 11px 16px; font-family: var(--font-body); font-size: 0.85rem;
+      color: white; outline: none;
+    }
+    .newsletter-form input:focus { border-color: var(--azure); }
+    .newsletter-form button {
+      background: var(--azure); border: none; border-radius: 100px;
+      padding: 11px 18px; color: white; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+      transition: background 0.2s;
+    }
+    .newsletter-form button:hover { background: var(--azure-lt); }
+
+    .footer-bottom {
+      padding: 20px 0;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p { font-size: 0.82rem; color: var(--muted); }
+    .footer-bottom a { color: var(--azure-lt); }
+    .footer-loc {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.82rem; color: var(--muted);
+    }
+    .footer-loc i { color: var(--azure-lt); }
+
+    /* ============================================================
+       SCROLL ANIMATIONS
+    ============================================================ */
+    .fade-up {
+      opacity: 0; transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-grid { grid-template-columns: 1fr 1fr; }
+      .pricing-card.featured { transform: scale(1); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .hero-stats { flex-wrap: wrap; gap: 20px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .why-inner { grid-template-columns: 1fr; }
+      .about-inner { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .contact-inner { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .cta-band { margin: 0 0 60px; border-radius: 0; padding: 56px 24px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 480px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .about-values { grid-template-columns: 1fr; }
+      .why-stats-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ============================================================
+       MISC ACTIVE STATES
+    ============================================================ */
+    .pricing-grid { animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* back to top */
+    #back-top {
+      position: fixed; bottom: 28px; right: 28px; z-index: 999;
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--azure); color: white;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.25s;
+      opacity: 0; pointer-events: none; box-shadow: 0 8px 24px rgba(10,92,245,0.4);
+    }
+    #back-top.visible { opacity: 1; pointer-events: auto; }
+    #back-top:hover { background: var(--azure-lt); transform: translateY(-3px); }
+  </style>
+</head>
+
+<body>
+
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+<nav id="navbar">
+  <div class="container">
+    <a href="#home" class="nav-logo">
+      <div class="logo-icon"><i class="fas fa-bolt"></i></div>
+      <div class="logo-text">Catalyst<span>Tech</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="btn btn-primary nav-cta" style="padding:10px 22px;font-size:0.88rem;">
+      Get a Free Quote <i class="fas fa-arrow-right"></i>
+    </a>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMobile()">Home</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#pricing" onclick="closeMobile()">Pricing</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="#contact" class="btn btn-primary" onclick="closeMobile()" style="margin-top:16px;">Get Free Quote</a>
+</div>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section id="home">
+  <div class="bg-grid"></div>
+  <div class="glow-ball glow-1"></div>
+  <div class="glow-ball glow-2"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="tag">Mumbai's IT Partner</span>
+        </div>
+        <h1 class="hero-title">
+          We Build Digital<br />
+          <span class="grad">Engines</span> That<br />
+          Drive Growth.
+        </h1>
+        <p class="hero-sub">
+          From blazing-fast websites to full-stack digital marketing — Catalyst Tech Solutions powers Mumbai businesses with technology that works harder than you do.
+        </p>
+        <div class="hero-btns">
+          <a href="#services" class="btn btn-primary">Explore Services <i class="fas fa-arrow-right"></i></a>
+          <a href="#contact" class="btn btn-outline">Talk to an Expert</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">200<span>+</span></div>
+            <div class="stat-lbl">Clients Served</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">98<span>%</span></div>
+            <div class="stat-lbl">Client Retention</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">7<span>+</span></div>
+            <div class="stat-lbl">Years Experience</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card-wrap">
+          <div class="hero-card-float fc-1">
+            <div class="fc-icon"><i class="fas fa-shield-alt"></i></div>
+            <div>
+              <strong style="font-size:0.88rem;display:block;">Secure Hosting</strong>
+              <span style="color:var(--muted);font-size:0.75rem;">99.9% Uptime SLA</span>
+            </div>
+          </div>
+          <div class="hero-card-main">
+            <h3><i class="fas fa-layer-group" style="margin-right:8px;"></i> Our Core Services</h3>
+            <div class="service-pill">
+              <div class="pill-icon"><i class="fas fa-globe"></i></div>
+              Web Development & E-Commerce
+            </div>
+            <div class="service-pill">
+              <div class="pill-icon"><i class="fas fa-bullhorn"></i></div>
+              Digital Marketing & Branding
+            </div>
+            <div class="service-pill">
+              <div class="pill-icon"><i class="fas fa-search"></i></div>
+              SEO & Search Visibility
+            </div>
+            <div class="service-pill">
+              <div class="pill-icon"><i class="fas fa-server"></i></div>
+              Hosting & Domain Reselling
+            </div>
+            <div class="service-pill">
+              <div class="pill-icon"><i class="fas fa-envelope"></i></div>
+              Business Email Solutions
+            </div>
+          </div>
+          <div class="hero-card-float fc-2">
+            <div class="fc-icon"><i class="fas fa-chart-line"></i></div>
+            <div>
+              <strong style="font-size:0.88rem;display:block;">+340% Avg. ROI</strong>
+              <span style="color:var(--muted);font-size:0.75rem;">Across marketing clients</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-track">
+    <span class="trust-item"><i class="fas fa-check-circle"></i> Domain & Hosting Reselling</span>
+    <span class="trust-item"><i class="fas fa-check-circle"></i> Business Email Solutions</span>
+    <span class="trust-item"><i class="fas fa-check-circle"></i> Website Development</span>
+    <span class="trust-item"><i class="fas fa-check-circle"></i> Digital Marketing</span>
+    <span class="trust-item"><i class="fas fa-check-circle"></i> SEO Services</span>
+    <span class="trust-item"><i class="fas fa-check-circle"></i> Technical Support & AMC</span>
+    <span class="trust-item"><i class="fas fa-check-circle"></i> HR Consulting</span>
+    <span class="trust-item"><i class="fas fa-check-circle"></i> Domain & Hosting Reselling</span>
+    <span class="trust-item"><i class="fas fa-check-circle"></i> Business Email Solutions</span>
+    <span class="trust-item"><i class="fas fa-check-circle"></i> Website Development</span>
+    <span class="trust-item"><i class="fas fa-check-circle"></i> Digital Marketing</span>
+    <span class="trust-item"><i class="fas fa-check-circle"></i> SEO Services</span>
+    <span class="trust-item"><i class="fas fa-check-circle"></i> Technical Support & AMC</span>
+    <span class="trust-item"><i class="fas fa-check-circle"></i> HR Consulting</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     SERVICES
+============================================================ -->
+<section id="services">
+  <div class="bg-grid"></div>
+  <div class="container">
+    <div class="section-head fade-up">
+      <span class="tag">What We Do</span>
+      <h2>End-to-End <span class="grad">IT Services</span><br />Tailored for Your Business</h2>
+      <p>We combine technical expertise with business strategy to deliver solutions that create real, measurable impact.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card fade-up">
+        <div class="sc-icon"><i class="fas fa-server"></i></div>
+        <h3>Domain & Web Hosting</h3>
+        <p>Reliable hosting solutions with 99.9% uptime, blazing speeds, and white-label reseller packages to power your digital presence.</p>
+        <div class="sc-features">
+          <div class="sc-feature"><i class="fas fa-circle"></i> Domain Registration & Transfer</div>
+          <div class="sc-feature"><i class="fas fa-circle"></i> Shared, VPS & Cloud Hosting</div>
+          <div class="sc-feature"><i class="fas fa-circle"></i> SSL Certificates & CDN</div>
+          <div class="sc-feature"><i class="fas fa-circle"></i> White-label Reseller Plans</div>
+        </div>
+        <a href="#pricing" class="sc-link">View Plans <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="sc-icon"><i class="fas fa-envelope-open-text"></i></div>
+        <h3>Business Email Solutions</h3>
+        <p>Professional branded email accounts that build credibility and streamline team communication with enterprise-grade security.</p>
+        <div class="sc-features">
+          <div class="sc-feature"><i class="fas fa-circle"></i> Custom Domain Email (@yourbrand.com)</div>
+          <div class="sc-feature"><i class="fas fa-circle"></i> Google Workspace / Microsoft 365</div>
+          <div class="sc-feature"><i class="fas fa-circle"></i> Spam Filtering & Email Security</div>
+          <div class="sc-feature"><i class="fas fa-circle"></i> Migration & Setup Support</div>
+        </div>
+        <a href="#contact" class="sc-link">Get Started <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="sc-icon"><i class="fas fa-laptop-code"></i></div>
+        <h3>Website Development</h3>
+        <p>Conversion-optimised websites crafted with precision — business sites, portfolios, and full-featured e-commerce stores.</p>
+        <div class="sc-features">
+          <div class="sc-feature"><i class="fas fa-circle"></i> Business & Corporate Websites</div>
+          <div class="sc-feature"><i class="fas fa-circle"></i> Portfolio & Personal Branding Sites</div>
+          <div class="sc-feature"><i class="fas fa-circle"></i> E-Commerce (WooCommerce / Shopify)</div>
+          <div class="sc-feature"><i class="fas fa-circle"></i> CMS, Landing Pages & Maintenance</div>
+        </div>
+        <a href="#pricing" class="sc-link">View Packages <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="sc-icon"><i class="fas fa-bullhorn"></i></div>
+        <h3>Digital Marketing</h3>
+        <p>Data-driven campaigns that put your brand in front of the right audience — from social media to paid performance ads.</p>
+        <div class="sc-features">
+          <div class="sc-feature"><i class="fas fa-circle"></i> Social Media Management</div>
+          <div class="sc-feature"><i class="fas fa-circle"></i> Google & Meta Ads (PPC)</div>
+          <div class="sc-feature"><i class="fas fa-circle"></i> Brand Identity & Strategy</div>
+          <div class="sc-feature"><i class="fas fa-circle"></i> Content Creation & Copywriting</div>
+        </div>
+        <a href="#contact" class="sc-link">Get a Strategy <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="sc-icon"><i class="fas fa-search-plus"></i></div>
+        <h3>SEO Services</h3>
+        <p>Rank higher, get found faster. Our holistic SEO approach drives organic traffic that converts into real customers.</p>
+        <div class="sc-features">
+          <div class="sc-feature"><i class="fas fa-circle"></i> On-Page SEO & Content Optimisation</div>
+          <div class="sc-feature"><i class="fas fa-circle"></i> Off-Page SEO & Link Building</div>
+          <div class="sc-feature"><i class="fas fa-circle"></i> Technical SEO & Core Web Vitals</div>
+          <div class="sc-feature"><i class="fas fa-circle"></i> Monthly Reports & Analytics</div>
+        </div>
+        <a href="#pricing" class="sc-link">SEO Packages <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="sc-icon"><i class="fas fa-headset"></i></div>
+        <h3>Technical Support & AMC</h3>
+        <p>Round-the-clock technical assistance for servers, emails, and hosting — ensuring your business runs without interruption.</p>
+        <div class="sc-features">
+          <div class="sc-feature"><i class="fas fa-circle"></i> Server & Hosting Management</div>
+          <div class="sc-feature"><i class="fas fa-circle"></i> Email Troubleshooting</div>
+          <div class="sc-feature"><i class="fas fa-circle"></i> Annual Maintenance Contracts</div>
+          <div class="sc-feature"><i class="fas fa-circle"></i> Priority Response SLA</div>
+        </div>
+        <a href="#contact" class="sc-link">Request Support <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="service-card fade-up" style="grid-column: span 1;">
+        <div class="sc-icon"><i class="fas fa-users"></i></div>
+        <h3>HR Consulting</h3>
+        <p>Bridge the talent gap with our end-to-end HR solutions — from resume crafting to strategic hiring support and interview coaching.</p>
+        <div class="sc-features">
+          <div class="sc-feature"><i class="fas fa-circle"></i> Professional Resume Building</div>
+          <div class="sc-feature"><i class="fas fa-circle"></i> Hiring & Recruitment Support</div>
+          <div class="sc-feature"><i class="fas fa-circle"></i> Interview Training & Mock Sessions</div>
+          <div class="sc-feature"><i class="fas fa-circle"></i> HR Policy & Process Consulting</div>
+        </div>
+        <a href="#contact" class="sc-link">Enquire Now <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     WHY CHOOSE US
+============================================================ -->
+<section id="why">
+  <div class="container">
+    <div class="why-inner">
+      <div class="why-left fade-up">
+        <span class="tag">Why Catalyst Tech</span>
+        <h2>We Don't Just Deliver Projects — We <span class="grad">Build Partnerships</span></h2>
+        <p>Behind every service we offer is a commitment to your growth. We work as an extension of your team, investing in your success with transparent communication and results you can measure.</p>
+        <div class="why-points">
+          <div class="why-point">
+            <div class="wp-icon"><i class="fas fa-bolt"></i></div>
+            <div class="wp-text">
+              <h4>Fast Turnaround</h4>
+              <p>Rapid delivery without compromising quality. Most projects delivered 30% faster than industry standard.</p>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="wp-icon"><i class="fas fa-rupee-sign"></i></div>
+            <div class="wp-text">
+              <h4>Transparent Pricing</h4>
+              <p>No hidden fees, no surprises. Clear packages with everything documented upfront.</p>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="wp-icon"><i class="fas fa-phone-alt"></i></div>
+            <div class="wp-text">
+              <h4>Dedicated Support</h4>
+              <p>Your dedicated account manager is just a call away. Real humans, real help, real fast.</p>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="wp-icon"><i class="fas fa-chart-bar"></i></div>
+            <div class="wp-text">
+              <h4>Data-Driven Results</h4>
+              <p>Every campaign, every project backed by analytics. Monthly reporting keeps you always in the loop.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="why-right fade-up">
+        <div class="why-panel">
+          <div class="why-panel-title"><i class="fas fa-star" style="margin-right:8px;color:var(--cyan)"></i> Our Track Record</div>
+          <div class="why-stats-grid">
+            <div class="why-stat">
+              <div class="num">200+</div>
+              <div class="lbl">Projects Delivered</div>
+            </div>
+            <div class="why-stat">
+              <div class="num">98%</div>
+              <div class="lbl">Client Satisfaction</div>
+            </div>
+            <div class="why-stat">
+              <div class="num">7+</div>
+              <div class="lbl">Years in Mumbai</div>
+            </div>
+            <div class="why-stat">
+              <div class="num">24/7</div>
+              <div class="lbl">Support Available</div>
+            </div>
+          </div>
+          <div class="why-clients">
+            <p>Trusted by businesses across industries</p>
+            <div class="client-logos">
+              <div class="client-logo-chip">Retail</div>
+              <div class="client-logo-chip">Hospitality</div>
+              <div class="client-logo-chip">Real Estate</div>
+              <div class="client-logo-chip">Healthcare</div>
+              <div class="client-logo-chip">Education</div>
+              <div class="client-logo-chip">Legal</div>
+              <div class="client-logo-chip">Finance</div>
+              <div class="client-logo-chip">Startups</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+============================================================ -->
+<section id="about">
+  <div class="bg-grid"></div>
+  <div class="glow-ball" style="width:350px;height:350px;background:rgba(0,200,240,0.07);top:40%;left:-80px;"></div>
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-img-wrap fade-up">
+        <div class="about-visual">
+          <div class="av-top"><i class="fas fa-bolt" style="margin-right:8px;"></i> Catalyst Tech Solutions</div>
+          <div class="av-illustration">
+            <div class="av-block"><i class="fas fa-globe"></i> Web Development</div>
+            <div class="av-block"><i class="fas fa-bullhorn"></i> Digital Marketing</div>
+            <div class="av-block"><i class="fas fa-search"></i> SEO</div>
+            <div class="av-block"><i class="fas fa-server"></i> Hosting</div>
+            <div class="av-block"><i class="fas fa-users"></i> HR Consulting</div>
+            <div class="av-block"><i class="fas fa-headset"></i> Support</div>
+            <div class="av-block"><i class="fas fa-envelope"></i> Business Email</div>
+          </div>
+          <div style="font-size:0.78rem;color:var(--muted);">📍 Based in Mumbai, serving businesses pan-India</div>
+        </div>
+        <div class="av-badge">
+          <strong>7+</strong>
+          Years of<br/>Excellence
+        </div>
+      </div>
+      <div class="about-content fade-up">
+        <span class="tag">About Us</span>
+        <h2>Powering Mumbai Businesses with <span class="grad">Purpose-Built</span> Technology</h2>
+        <p>Catalyst Tech Solutions is a full-service IT company headquartered in Mumbai, India. Founded with the belief that every business — no matter the size — deserves enterprise-grade technology, we've grown into a trusted partner for over 200 businesses across India.</p>
+        <p>Our multidisciplinary team brings together web developers, digital marketers, SEO specialists, and HR consultants under one roof — so you never have to juggle multiple vendors again. We simplify the complex, so you can focus on what you do best.</p>
+        <div class="about-values">
+          <div class="about-val">
+            <i class="fas fa-lightbulb"></i>
+            <div>
+              <h4>Innovation</h4>
+              <p>We stay ahead of tech trends to give you a competitive edge.</p>
+            </div>
+          </div>
+          <div class="about-val">
+            <i class="fas fa-handshake"></i>
+            <div>
+              <h4>Integrity</h4>
+              <p>Honest timelines, fair pricing, and clear communication always.</p>
+            </div>
+          </div>
+          <div class="about-val">
+            <i class="fas fa-rocket"></i>
+            <div>
+              <h4>Results-First</h4>
+              <p>Every decision we make is tied to your business outcomes.</p>
+            </div>
+          </div>
+          <div class="about-val">
+            <i class="fas fa-shield-alt"></i>
+            <div>
+              <h4>Reliability</h4>
+              <p>We show up, follow through, and deliver — every single time.</p>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:32px;">
+          <a href="#contact" class="btn btn-primary">Start a Conversation <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PRICING
+============================================================ -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-head fade-up">
+      <span class="tag">Pricing</span>
+      <h2>Straightforward Plans,<br/><span class="grad">Zero Surprises</span></h2>
+      <p>Transparent packages designed to deliver maximum value at every budget level. All plans include dedicated support.</p>
+    </div>
+
+    <div class="pricing-tabs fade-up">
+      <button class="ptab active" onclick="switchPricing('web', this)">Website Development</button>
+      <button class="ptab" onclick="switchPricing('hosting', this)">Hosting Plans</button>
+      <button class="ptab" onclick="switchPricing('seo', this)">SEO Packages</button>
+    </div>
+
+    <!-- Web Development -->
+    <div class="pricing-grid active" id="web">
+      <div class="pricing-card fade-up">
+        <div class="plan-name">Starter Site</div>
+        <div class="plan-desc">Perfect for individuals and small businesses establishing their online presence.</div>
+        <div class="plan-price">
+          <div class="amount"><sup>₹</sup>9,999</div>
+          <span class="period">One-time payment · Delivered in 7–10 days</span>
+        </div>
+        <div class="plan-features">
+          <div class="plan-feat"><i class="fas fa-check"></i> Up to 5 Pages</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Responsive Design</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Contact Form Integration</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Basic SEO Setup</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Google Maps Integration</div>
+          <div class="plan-feat"><i class="fas fa-times"></i> E-Commerce Functionality</div>
+          <div class="plan-feat"><i class="fas fa-times"></i> Custom CMS / Blog</div>
+        </div>
+        <a href="#contact" class="btn btn-outline" style="width:100%;justify-content:center;">Get Started</a>
+      </div>
+
+      <div class="pricing-card featured fade-up">
+        <div class="feat-badge">Most Popular</div>
+        <div class="plan-name">Business Pro</div>
+        <div class="plan-desc">Comprehensive website with advanced features for growing businesses.</div>
+        <div class="plan-price">
+          <div class="amount"><sup>₹</sup>24,999</div>
+          <span class="period">One-time payment · Delivered in 14–21 days</span>
+        </div>
+        <div class="plan-features">
+          <div class="plan-feat"><i class="fas fa-check"></i> Up to 15 Pages</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Premium Responsive Design</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> CMS / Blog Integration</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> On-Page SEO (Full)</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> WhatsApp & Social Integration</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Google Analytics Setup</div>
+          <div class="plan-feat"><i class="fas fa-times"></i> E-Commerce Functionality</div>
+        </div>
+        <a href="#contact" class="btn btn-primary" style="width:100%;justify-content:center;">Get Started</a>
+      </div>
+
+      <div class="pricing-card fade-up">
+        <div class="plan-name">E-Commerce Elite</div>
+        <div class="plan-desc">Full-featured online store ready to accept orders and scale with your business.</div>
+        <div class="plan-price">
+          <div class="amount"><sup>₹</sup>49,999</div>
+          <span class="period">One-time payment · Delivered in 21–30 days</span>
+        </div>
+        <div class="plan-features">
+          <div class="plan-feat"><i class="fas fa-check"></i> Unlimited Products</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Payment Gateway Integration</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Inventory Management</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Order & Customer Dashboard</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Full SEO Optimisation</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Mobile-First Design</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> 3 Months Free Support</div>
+        </div>
+        <a href="#contact" class="btn btn-outline" style="width:100%;justify-content:center;">Get Started</a>
+      </div>
+    </div>
+
+    <!-- Hosting Plans -->
+    <div class="pricing-grid" id="hosting">
+      <div class="pricing-card fade-up">
+        <div class="plan-name">Starter Hosting</div>
+        <div class="plan-desc">Ideal for new websites and light-traffic blogs.</div>
+        <div class="plan-price">
+          <div class="amount"><sup>₹</sup>2,499</div>
+          <span class="period">per year · Billed annually</span>
+        </div>
+        <div class="plan-features">
+          <div class="plan-feat"><i class="fas fa-check"></i> 5 GB SSD Storage</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> 1 Domain Hosted</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> 5 Business Email Accounts</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Free SSL Certificate</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> 99.9% Uptime SLA</div>
+          <div class="plan-feat"><i class="fas fa-times"></i> Unlimited Bandwidth</div>
+          <div class="plan-feat"><i class="fas fa-times"></i> Dedicated IP</div>
+        </div>
+        <a href="#contact" class="btn btn-outline" style="width:100%;justify-content:center;">Get Started</a>
+      </div>
+
+      <div class="pricing-card featured fade-up">
+        <div class="feat-badge">Best Value</div>
+        <div class="plan-name">Business Hosting</div>
+        <div class="plan-desc">Reliable, scalable hosting for active business websites.</div>
+        <div class="plan-price">
+          <div class="amount"><sup>₹</sup>5,999</div>
+          <span class="period">per year · Billed annually</span>
+        </div>
+        <div class="plan-features">
+          <div class="plan-feat"><i class="fas fa-check"></i> 30 GB SSD NVMe Storage</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> 5 Domains Hosted</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> 25 Business Email Accounts</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Free SSL + Daily Backups</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Unlimited Bandwidth</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> cPanel Access</div>
+          <div class="plan-feat"><i class="fas fa-times"></i> Dedicated IP</div>
+        </div>
+        <a href="#contact" class="btn btn-primary" style="width:100%;justify-content:center;">Get Started</a>
+      </div>
+
+      <div class="pricing-card fade-up">
+        <div class="plan-name">Cloud Pro</div>
+        <div class="plan-desc">High-performance cloud for high-traffic & e-commerce sites.</div>
+        <div class="plan-price">
+          <div class="amount"><sup>₹</sup>12,999</div>
+          <span class="period">per year · Billed annually</span>
+        </div>
+        <div class="plan-features">
+          <div class="plan-feat"><i class="fas fa-check"></i> 100 GB Cloud SSD Storage</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Unlimited Domains</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Unlimited Email Accounts</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Free SSL + CDN</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Daily Backups + Staging</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Dedicated IP</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Priority 24/7 Support</div>
+        </div>
+        <a href="#contact" class="btn btn-outline" style="width:100%;justify-content:center;">Get Started</a>
+      </div>
+    </div>
+
+    <!-- SEO Packages -->
+    <div class="pricing-grid" id="seo">
+      <div class="pricing-card fade-up">
+        <div class="plan-name">SEO Kickstart</div>
+        <div class="plan-desc">Get your website optimised and ready to rank on Google.</div>
+        <div class="plan-price">
+          <div class="amount"><sup>₹</sup>7,999</div>
+          <span class="period">per month · 3-month minimum</span>
+        </div>
+        <div class="plan-features">
+          <div class="plan-feat"><i class="fas fa-check"></i> 10 Target Keywords</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> On-Page SEO Optimisation</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Technical SEO Audit</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Google My Business Setup</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Monthly Performance Report</div>
+          <div class="plan-feat"><i class="fas fa-times"></i> Off-Page Link Building</div>
+          <div class="plan-feat"><i class="fas fa-times"></i> Competitor Analysis</div>
+        </div>
+        <a href="#contact" class="btn btn-outline" style="width:100%;justify-content:center;">Get Started</a>
+      </div>
+
+      <div class="pricing-card featured fade-up">
+        <div class="feat-badge">Best Results</div>
+        <div class="plan-name">SEO Growth</div>
+        <div class="plan-desc">Full-funnel SEO strategy for businesses serious about organic growth.</div>
+        <div class="plan-price">
+          <div class="amount"><sup>₹</sup>14,999</div>
+          <span class="period">per month · 3-month minimum</span>
+        </div>
+        <div class="plan-features">
+          <div class="plan-feat"><i class="fas fa-check"></i> 25 Target Keywords</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Full On-Page Optimisation</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Technical SEO + Core Web Vitals</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Off-Page Link Building (10/mo)</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Competitor & Gap Analysis</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Content Strategy (2 blogs/mo)</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Bi-weekly Progress Calls</div>
+        </div>
+        <a href="#contact" class="btn btn-primary" style="width:100%;justify-content:center;">Get Started</a>
+      </div>
+
+      <div class="pricing-card fade-up">
+        <div class="plan-name">SEO Dominator</div>
+        <div class="plan-desc">Aggressive SEO for businesses aiming for category leadership.</div>
+        <div class="plan-price">
+          <div class="amount"><sup>₹</sup>24,999</div>
+          <span class="period">per month · 3-month minimum</span>
+        </div>
+        <div class="plan-features">
+          <div class="plan-feat"><i class="fas fa-check"></i> 50+ Target Keywords</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Advanced Technical SEO</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Aggressive Link Building (25/mo)</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Full Content Marketing Plan</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Schema Markup & Rich Snippets</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Weekly Reports & Strategy Calls</div>
+          <div class="plan-feat"><i class="fas fa-check"></i> Dedicated SEO Specialist</div>
+        </div>
+        <a href="#contact" class="btn btn-outline" style="width:100%;justify-content:center;">Get Started</a>
+      </div>
+    </div>
+
+    <p style="text-align:center;color:var(--muted);font-size:0.85rem;margin-top:40px;">
+      <i class="fas fa-info-circle" style="color:var(--azure-lt);margin-right:6px;"></i>
+      All prices are exclusive of GST (18%). Custom enterprise packages available — <a href="#contact" style="color:var(--azure-lt);">contact us</a> for a tailored quote.
+    </p>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+============================================================ -->
+<section id="contact">
+  <div class="bg-grid"></div>
+  <div class="glow-ball" style="width:400px;height:400px;background:rgba(10,92,245,0.1);bottom:-100px;right:-100px;"></div>
+  <div class="container">
+    <div class="section-head fade-up">
+      <span class="tag">Get In Touch</span>
+      <h2>Let's Talk <span class="grad">Business</span></h2>
+      <p>Ready to take your digital presence to the next level? We'd love to hear about your goals and show you what's possible.</p>
+    </div>
+    <div class="contact-inner">
+      <div class="contact-info fade-up">
+        <p>Whether you're looking for a quick quote, have a question about our services, or want to explore a partnership — we're here and ready to help.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="ci-icon"><i class="fas fa-phone-alt"></i></div>
+            <div class="ci-text">
+              <h4>Phone / WhatsApp</h4>
+              <a href="tel:+919820000000">+91 98200 00000</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon"><i class="fas fa-envelope"></i></div>
+            <div class="ci-text">
+              <h4>Email Us</h4>
+              <a href="mailto:hello@catalysttechsolutions.in">hello@catalysttechsolutions.in</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="ci-text">
+              <h4>Our Office</h4>
+              <span>Mumbai, Maharashtra, India — 400001</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon"><i class="fas fa-clock"></i></div>
+            <div class="ci-text">
+              <h4>Business Hours</h4>
+              <span>Mon–Sat: 9:30 AM – 6:30 PM IST</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form fade-up">
+        <h3>Send Us a Message</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name *</label>
+            <input type="text" id="fname" placeholder="Rahul" required />
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name *</label>
+            <input type="text" id="lname" placeholder="Sharma" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" placeholder="rahul@company.com" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone / WhatsApp</label>
+            <input type="tel" id="phone" placeholder="+91 98XXXXXXXX" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="service">Service Interested In</label>
+          <select id="service">
+            <option value="">— Select a Service —</option>
+            <option>Domain & Web Hosting</option>
+            <option>Business Email Solutions</option>
+            <option>Website Development</option>
+            <option>Digital Marketing</option>
+            <option>SEO Services</option>
+            <option>Technical Support / AMC</option>
+            <option>HR Consulting</option>
+            <option>Multiple Services / Custom Package</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Your Message *</label>
+          <textarea id="message" placeholder="Tell us about your project, budget, or any questions you have..."></textarea>
+        </div>
+        <button class="btn btn-primary form-submit" onclick="submitForm()">
+          Send Message <i class="fas fa-paper-plane"></i>
+        </button>
+        <div class="form-msg" id="formMsg">
+          ✅ Thank you! We've received your message and will get back to you within 24 hours.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA BAND
+============================================================ -->
+<div class="cta-band">
+  <div class="tag" style="margin-bottom:24px;color:rgba(255,255,255,0.85);background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);">
+    <span style="width:6px;height:6px;border-radius:50%;background:white;display:block;"></span>
+    Ready to Grow?
+  </div>
+  <h2>Your Competition Isn't Waiting.<br/>Neither Should You.</h2>
+  <p>Get a free 30-minute strategy consultation and discover exactly what it would take to grow your business online.</p>
+  <div class="cta-btns">
+    <a href="#contact" class="btn btn-light">Get Free Consultation <i class="fas fa-arrow-right"></i></a>
+    <a href="https://wa.me/919820000000" class="btn btn-outline" style="border-color:rgba(255,255,255,0.4);color:white;">
+      <i class="fab fa-whatsapp"></i> WhatsApp Us
+    </a>
+  </div>
+</div>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="nav-logo">
+          <div class="logo-icon"><i class="fas fa-bolt"></i></div>
+          <div class="logo-text">Catalyst<span>Tech</span></div>
+        </a>
+        <p>Mumbai's trusted IT partner — delivering web, marketing, SEO, and support solutions that power real business growth.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+          <a href="https://wa.me/919820000000" class="social-link"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Domain & Hosting</a></li>
+          <li><a href="#services">Business Email</a></li>
+          <li><a href="#services">Website Development</a></li>
+          <li><a href="#services">Digital Marketing</a></li>
+          <li><a href="#services">SEO Services</a></li>
+          <li><a href="#services">Technical Support</a></li>
+          <li><a href="#services">HR Consulting</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Refund Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-newsletter">
+        <h4>Stay Updated</h4>
+        <p>Get tech tips, digital marketing insights, and exclusive offers delivered to your inbox.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="Your email" />
+          <button>Subscribe</button>
+        </div>
+        <div style="margin-top:20px;padding:16px;background:rgba(10,92,245,0.1);border:1px solid rgba(10,92,245,0.2);border-radius:12px;">
+          <div style="font-size:0.78rem;color:var(--muted);margin-bottom:6px;">📍 Mumbai, Maharashtra</div>
+          <div style="font-size:0.78rem;color:var(--muted);">📞 +91 98200 00000</div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;">✉️ hello@catalysttechsolutions.in</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Catalyst Tech Solutions. All rights reserved. | Designed & Developed with ❤️ in Mumbai</p>
+      <div class="footer-loc"><i class="fas fa-map-marker-alt"></i> Mumbai, India</div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<div id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-arrow-up"></i>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+    document.getElementById('back-top').classList.toggle('visible', window.scrollY > 400);
+  });
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMobile() { mobileMenu.classList.remove('open'); }
+
+  // Pricing tabs
+  function switchPricing(tab, btn) {
+    document.querySelectorAll('.pricing-grid').forEach(g => g.classList.remove('active'));
+    document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+    document.getElementById(tab).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Form submit
+  function submitForm() {
+    const f = document.getElementById('fname').value;
+    const e = document.getElementById('email').value;
+    const m = document.getElementById('message').value;
+    if (!f || !e || !m) { alert('Please fill in the required fields.'); return; }
+    const msg = document.getElementById('formMsg');
+    msg.classList.add('success');
+    msg.style.display = 'block';
+    setTimeout(() => { msg.style.display = 'none'; }, 6000);
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+
+</body>
+</html>
